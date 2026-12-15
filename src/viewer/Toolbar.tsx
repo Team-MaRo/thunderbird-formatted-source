@@ -1,10 +1,11 @@
 import type {KeyboardEvent, ReactElement, RefObject} from 'react';
 import type {Mode} from '~/source/document';
-import {ToggleGroup} from 'radix-ui';
+import {ChevronDown, ChevronUp} from 'lucide-react';
 import {useTranslation} from 'react-i18next';
-import {Button} from '~/components/ui/button';
 import {Input} from '~/components/ui/input';
+import {ToggleGroup, ToggleGroupItem} from '~/components/ui/toggle-group';
 import {MODES} from '~/source/document';
+import {IconButton} from './IconButton';
 
 interface Props {
   mode: Mode;
@@ -29,23 +30,19 @@ export function Toolbar(props: Props): ReactElement {
 
   return (
     <div className="flex items-center gap-2">
-      <ToggleGroup.Root
+      <ToggleGroup
         type="single"
+        variant="outline"
+        spacing={0}
         value={mode}
         onValueChange={(value) => value !== '' && onModeChange(value as Mode)}
         aria-label={t('mode.label')}
-        className="mr-2 flex overflow-hidden rounded-sm border border-border"
+        className="mr-2"
       >
         {MODES.map((value) => (
-          <ToggleGroup.Item
-            key={value}
-            value={value}
-            className="h-6.5 cursor-pointer px-2.5 text-xs hover:bg-accent focus-visible:outline-ring data-[state=on]:bg-foreground data-[state=on]:text-background"
-          >
-            {t(`mode.${value}`)}
-          </ToggleGroup.Item>
+          <ToggleGroupItem key={value} value={value}>{t(`mode.${value}`)}</ToggleGroupItem>
         ))}
-      </ToggleGroup.Root>
+      </ToggleGroup>
       <Input
         ref={searchRef}
         type="search"
@@ -56,9 +53,19 @@ export function Toolbar(props: Props): ReactElement {
         onKeyDown={handleKeyDown}
         className="w-70"
       />
-      <Button size="icon" title={t('search.previous')} disabled={matchCount === 0} onClick={() => onStep(-1)}>↑</Button>
-      <Button size="icon" title={t('search.next')} disabled={matchCount === 0} onClick={() => onStep(1)}>↓</Button>
-      <output className="text-xs text-muted">
+      <IconButton
+        icon={ChevronUp}
+        label={t('search.previous')}
+        disabled={matchCount === 0}
+        onClick={() => onStep(-1)}
+      />
+      <IconButton
+        icon={ChevronDown}
+        label={t('search.next')}
+        disabled={matchCount === 0}
+        onClick={() => onStep(1)}
+      />
+      <output className="text-xs text-muted-foreground">
         {term !== '' && t('search.matches', {current: currentMatch + 1, total: matchCount})}
       </output>
     </div>

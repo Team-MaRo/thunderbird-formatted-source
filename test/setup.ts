@@ -16,3 +16,8 @@ vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function
 });
 Range.prototype.getBoundingClientRect = () => line;
 Range.prototype.getClientRects = () => [line] as unknown as DOMRectList;
+vi.stubGlobal('ResizeObserver', class {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+});

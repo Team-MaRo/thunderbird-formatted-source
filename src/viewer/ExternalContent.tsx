@@ -2,15 +2,16 @@ import type {ReactElement} from 'react';
 import type {ExternalUrl, LoadState} from '~/source/external';
 import {useRef} from 'react';
 import {useTranslation} from 'react-i18next';
+import {Badge} from '~/components/ui/badge';
 import {Button} from '~/components/ui/button';
-import {cn} from '~/lib/utils';
+import {Tooltip, TooltipContent, TooltipTrigger} from '~/components/ui/tooltip';
 import {hostOf, LOAD_STATES} from '~/source/external';
 
 const COLORS: Record<LoadState, string> = {
   blocked: 'text-blocked',
   missing: 'text-missing',
   loaded: 'text-loaded',
-  unknown: 'text-unknown',
+  unknown: 'text-muted-foreground',
 };
 
 interface Props {
@@ -52,13 +53,14 @@ export function ExternalContent({externals, indirectOrigins, onShow}: Props): Re
         </Button>
       ))}
       {indirectOrigins.map((origin) => (
-        <span
-          key={origin}
-          title={t('external.indirect_reason')}
-          className={cn('inline-flex h-6 cursor-help items-center rounded-sm border border-dashed border-current px-1.5', COLORS.blocked)}
-        >
-          {t('external.indirect', {host: hostOf(origin)})}
-        </span>
+        <Tooltip key={origin}>
+          <TooltipTrigger asChild>
+            <Badge variant="outline" tabIndex={0} className={COLORS.blocked}>
+              {t('external.indirect', {host: hostOf(origin)})}
+            </Badge>
+          </TooltipTrigger>
+          <TooltipContent>{t('external.indirect_reason')}</TooltipContent>
+        </Tooltip>
       ))}
     </div>
   );

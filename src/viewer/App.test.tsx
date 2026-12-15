@@ -78,6 +78,14 @@ describe('the viewer', () => {
     expect(document.querySelector('aside img')).toHaveAttribute('src', 'http://localhost:5173/icon.svg');
   });
 
+  it('names its icon buttons, and explains them in a tooltip', async () => {
+    const user = await renderApp();
+    await user.type(screen.getByRole('searchbox'), 'the year with');
+    await user.tab();
+    expect(screen.getByRole('button', {name: 'Previous match'})).toHaveFocus();
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Previous match');
+  });
+
   it('asks before it loads blocked content', async () => {
     const user = await renderApp();
     await user.click(external('pixel.png'));

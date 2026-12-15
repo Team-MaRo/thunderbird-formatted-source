@@ -8,6 +8,7 @@ Guidance for AI coding agents working in this repository. What the add-on does a
 - `public/api/` is an experiment: it runs inside the program, which loads it itself, so it stays plain JavaScript and cannot import anything. It adds the menu entry and reads the blocked hosts by the IDs of Betterbird's own elements. If the entry is missing after an update, look there first.
 - `src/source/` has no interface: `parse.ts` splits the raw message, `document.ts` puts the shown text together, `language.ts` highlights the HTML parts of it, `external.ts` finds addresses in their syntax tree.
 - `src/viewer/` is the interface. The source is one read-only CodeMirror document; React only tells it what to mark and where to scroll.
+- `src/components/ui/` comes from shadcn (`pnpm shadcn add <name>`) and stays as delivered, unlinted: adjust a component with classes where it is used.
 - `src/platform/` is the only place that uses `browser.*`. `sample.ts` takes its place in `pnpm dev`, and in the tests.
 
 ## Rules

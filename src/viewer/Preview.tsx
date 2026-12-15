@@ -1,9 +1,11 @@
 import type {ReactElement} from 'react';
 import type {LoadState} from '~/source/external';
+import {X} from 'lucide-react';
 import {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Button} from '~/components/ui/button';
 import {hostOf} from '~/source/external';
+import {IconButton} from './IconButton';
 
 interface Props {
   url: string;
@@ -18,10 +20,10 @@ export function Preview({url, state, onClose, onOpenInBrowser}: Props): ReactEle
   const [allowed, setAllowed] = useState(state === 'loaded');
 
   return (
-    <aside aria-label={t('preview.label')} className="flex w-[40vw] flex-col items-start gap-3 overflow-auto border-l border-border p-3 text-xs">
+    <aside aria-label={t('preview.label')} className="flex w-[40vw] flex-col items-start gap-3 overflow-auto border-l p-3 text-xs">
       <div className="flex w-full items-start gap-2">
         <p className="grow wrap-anywhere">{url}</p>
-        <Button size="icon" title={t('preview.close')} onClick={onClose}>✕</Button>
+        <IconButton icon={X} label={t('preview.close')} onClick={onClose} />
       </div>
       {allowed
         ? <PreviewImage url={url} />
@@ -31,7 +33,7 @@ export function Preview({url, state, onClose, onOpenInBrowser}: Props): ReactEle
               <Button onClick={() => setAllowed(true)}>{t('preview.load')}</Button>
             </>
           )}
-      <Button onClick={() => onOpenInBrowser(url)}>{t('preview.open_in_browser')}</Button>
+      <Button variant="outline" onClick={() => onOpenInBrowser(url)}>{t('preview.open_in_browser')}</Button>
     </aside>
   );
 }

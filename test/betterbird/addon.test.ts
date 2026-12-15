@@ -5,7 +5,7 @@ import {message, TestServer} from './fixtures';
 const TITLE = 'return document.title;';
 const HIGHLIGHTED = `return [...document.querySelectorAll('[data-external]')].map(({className, textContent}) =>
   className.match(/source-(blocked|missing|loaded|unknown)/)[1] + ' ' + textContent);`;
-const SUMMARY = `return [...document.querySelectorAll('header button.border-current, header span.border-dashed')]
+const SUMMARY = `return [...document.querySelectorAll('header [data-size=sm], header span[tabindex]')]
   .map((element) => element.textContent);`;
 
 describe('the add-on', () => {

@@ -20,17 +20,17 @@ const highlightStyle = HighlightStyle.define([
   {tag: [tags.tagName, tags.keyword, tags.definitionKeyword], color: 'var(--color-tag)'},
   {tag: [tags.attributeName, tags.propertyName], color: 'var(--color-attribute)'},
   {tag: [tags.attributeValue, tags.string, tags.number, tags.color, tags.unit, tags.atom, tags.character, tags.modifier, tags.url], color: 'var(--color-string)'},
-  {tag: [tags.comment, tags.meta], color: 'var(--color-muted)'},
+  {tag: [tags.comment, tags.meta], color: 'var(--color-muted-foreground)'},
 ]);
 
 const theme = EditorView.theme({
   '&': {height: '100%', fontSize: '12px'},
   '&.cm-focused': {outline: 'none'},
   '.cm-scroller': {fontFamily: 'var(--font-mono)', lineHeight: '1.5'},
-  '.cm-gutters': {backgroundColor: 'transparent', border: 'none', color: 'var(--color-muted)'},
-  '.cm-foldPlaceholder': {backgroundColor: 'transparent', border: '1px solid var(--color-border)', color: 'var(--color-muted)', padding: '0 4px'},
+  '.cm-gutters': {backgroundColor: 'transparent', border: 'none', color: 'var(--color-muted-foreground)'},
+  '.cm-foldPlaceholder': {backgroundColor: 'transparent', border: '1px solid var(--color-border)', color: 'var(--color-muted-foreground)', padding: '0 4px'},
   '.source-header': {color: 'var(--color-header)'},
-  '.source-structure': {color: 'var(--color-muted)'},
+  '.source-structure': {color: 'var(--color-muted-foreground)'},
   '.source-external': {cursor: 'pointer'},
   '.source-blocked': {backgroundColor: 'var(--color-blocked-surface)'},
   '.source-missing': {backgroundColor: 'var(--color-missing-surface)'},

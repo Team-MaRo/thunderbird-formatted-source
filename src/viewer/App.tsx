@@ -5,6 +5,7 @@ import type {Mode} from '~/source/document';
 import type {ExternalUrl} from '~/source/external';
 import type {Segment} from '~/source/parse';
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {TooltipProvider} from '~/components/ui/tooltip';
 import {buildDocument} from '~/source/document';
 import {findExternalUrls} from '~/source/external';
 import {findMatches} from './extensions';
@@ -79,42 +80,44 @@ export function App({segments, platform}: Props): ReactElement {
   };
 
   return (
-    <div className="grid h-screen grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] bg-background font-sans text-foreground">
-      <header className="col-span-full flex flex-col gap-2 border-b border-border px-3 py-2">
-        <Toolbar
-          mode={mode}
-          onModeChange={changeMode}
-          term={term}
-          onTermChange={changeTerm}
-          searchRef={searchRef}
-          currentMatch={matches.length === 0 ? -1 : currentMatch}
-          matchCount={matches.length}
-          onStep={step}
-        />
-        <ExternalContent
+    <TooltipProvider delayDuration={300}>
+      <div className="grid h-screen grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)]">
+        <header className="col-span-full flex flex-col gap-2 border-b px-3 py-2">
+          <Toolbar
+            mode={mode}
+            onModeChange={changeMode}
+            term={term}
+            onTermChange={changeTerm}
+            searchRef={searchRef}
+            currentMatch={matches.length === 0 ? -1 : currentMatch}
+            matchCount={matches.length}
+            onStep={step}
+          />
+          <ExternalContent
+            externals={externals}
+            indirectOrigins={indirectOrigins}
+            onShow={({from, to}) => setTarget({from, to})}
+          />
+        </header>
+        <SourceView
+          source={source}
           externals={externals}
-          indirectOrigins={indirectOrigins}
-          onShow={({from, to}) => setTarget({from, to})}
+          previewed={previewed}
+          matches={matches}
+          currentMatch={currentMatch}
+          target={target}
+          onSelect={preview}
         />
-      </header>
-      <SourceView
-        source={source}
-        externals={externals}
-        previewed={previewed}
-        matches={matches}
-        currentMatch={currentMatch}
-        target={target}
-        onSelect={preview}
-      />
-      {previewed && (
-        <Preview
-          key={previewed.from}
-          url={previewed.url}
-          state={stateOf(previewed.url)}
-          onClose={() => setPreviewed(null)}
-          onOpenInBrowser={platform.openInBrowser}
-        />
-      )}
-    </div>
+        {previewed && (
+          <Preview
+            key={previewed.from}
+            url={previewed.url}
+            state={stateOf(previewed.url)}
+            onClose={() => setPreviewed(null)}
+            onOpenInBrowser={platform.openInBrowser}
+          />
+        )}
+      </div>
+    </TooltipProvider>
   );
 }

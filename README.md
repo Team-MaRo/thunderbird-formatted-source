@@ -76,7 +76,7 @@ How the code is organised is in [AGENTS.md](AGENTS.md).
 * [React](https://react.dev/)
 * [CodeMirror](https://codemirror.net/), the source view
 * [js-beautify](https://github.com/beautifier/js-beautify), the indentation
-* [Tailwind CSS](https://tailwindcss.com/)
+* [shadcn/ui](https://ui.shadcn.com/) + [Tailwind CSS](https://tailwindcss.com/)
 * [react-i18next](https://react.i18next.com/) (EN, DE)
 * [Vite](https://vite.dev/) + [Vitest](https://vitest.dev/)
 * [web-ext](https://github.com/mozilla/web-ext), which packs the add-on
