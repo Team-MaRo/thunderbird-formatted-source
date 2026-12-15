@@ -1,0 +1,40 @@
+title: 'Formatted Source'
+unreadable: 'The message could not be read. It may have been moved or deleted.'
+
+mode:
+  label: 'View'
+  formatted: 'Formatted'
+  decoded: 'Decoded'
+  raw: 'Raw'
+
+search:
+  label: 'Search'
+  matches: '{{current}} of {{total}}'
+  previous: 'Previous match'
+  next: 'Next match'
+
+attachment: '{{type}}, {{size}} KB encoded'
+
+external:
+  label: 'External content:'
+  blocked: '{{host}}: {{count}} blocked'
+  missing: '{{host}}: {{count}} not available'
+  loaded: '{{host}}: {{count}} loaded'
+  unknown: '{{host}}: {{count}} unknown'
+  indirect: '{{host}}: blocked, not in the source'
+  indirect_reason: 'A file that was loaded, such as a style sheet, asked for this source. That is why it does not appear below.'
+
+state:
+  blocked: 'Blocked, not loaded from {{host}}'
+  missing: 'Allowed, but not available from {{host}}'
+  loaded: 'Loaded from {{host}}'
+  unknown: 'External content from {{host}}, unknown whether it was loaded'
+
+preview:
+  label: 'Preview'
+  close: 'Close preview'
+  warning: 'This content was not loaded. Loading it tells {{host}} that you opened the message.'
+  load: 'Load image'
+  dimensions: '{{width}} × {{height}} pixels'
+  unavailable: 'No preview: this is not an image, or it is not available.'
+  open_in_browser: 'Open in browser'

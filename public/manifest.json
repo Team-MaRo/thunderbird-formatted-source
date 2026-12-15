@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "formatted-source@d3strukt0r",
+      "strict_min_version": "140.0"
+    }
+  },
+  "permissions": [
+    "messagesRead",
+    "messagesModify",
+    "scripting"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "type": "module"
+  },
+  "icons": {
+    "64": "icon.svg"
+  },
+  "commands": {
+    "show-source": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      },
+      "description": "__MSG_menu__"
+    }
+  },
+  "experiment_apis": {
+    "messageView": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "messageView"
+          ]
+        ],
+        "script": "api/implementation.js",
+        "events": [
+          "startup"
+        ]
+      }
+    }
+  }
+}

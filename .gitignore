@@ -1,0 +1,9 @@
+node_modules/
+*.log
+
+dist/
+*.xpi
+.vite/
+
+.claude/settings.local.json
+CLAUDE.md

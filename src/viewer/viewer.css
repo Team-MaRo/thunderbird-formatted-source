@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+@theme {
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --color-background: light-dark(#fff, #1c1b22);
+  --color-foreground: light-dark(#18181b, #f4f4f5);
+  --color-muted: light-dark(#6b7280, #9ca3af);
+  --color-accent: light-dark(#f4f4f5, #2e2d36);
+  --color-border: light-dark(#d4d4d8, #3f3f46);
+  --color-ring: #3b82f6;
+
+  --color-header: light-dark(#1d4ed8, #93c5fd);
+  --color-tag: light-dark(#15803d, #86efac);
+  --color-attribute: light-dark(#9333ea, #d8b4fe);
+  --color-string: light-dark(#b45309, #fcd34d);
+
+  --color-blocked: light-dark(#dc2626, #f87171);
+  --color-blocked-surface: light-dark(#fecaca, #7f1d1d);
+  --color-missing: light-dark(#c2410c, #fb923c);
+  --color-missing-surface: light-dark(#fed7aa, #7c2d12);
+  --color-loaded: light-dark(#15803d, #4ade80);
+  --color-loaded-surface: light-dark(#dcfce7, #14532d);
+  --color-unknown: var(--color-muted);
+  --color-unknown-surface: light-dark(#e5e7eb, #3f3f46);
+}
+
+/* Shows transparent areas, and white images on a white page. */
+@utility bg-checkerboard {
+  background: repeating-conic-gradient(#d4d4d8 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}

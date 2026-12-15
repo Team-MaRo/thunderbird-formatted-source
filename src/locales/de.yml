@@ -1,0 +1,40 @@
+title: 'Formatierter Quelltext'
+unreadable: 'Die Nachricht konnte nicht gelesen werden. Vielleicht wurde sie verschoben oder gelöscht.'
+
+mode:
+  label: 'Ansicht'
+  formatted: 'Formatiert'
+  decoded: 'Dekodiert'
+  raw: 'Original'
+
+search:
+  label: 'Suchen'
+  matches: '{{current}} von {{total}}'
+  previous: 'Vorheriger Treffer'
+  next: 'Nächster Treffer'
+
+attachment: '{{type}}, {{size}} KB kodiert'
+
+external:
+  label: 'Externe Inhalte:'
+  blocked: '{{host}}: {{count}} blockiert'
+  missing: '{{host}}: {{count}} nicht verfügbar'
+  loaded: '{{host}}: {{count}} geladen'
+  unknown: '{{host}}: {{count}} unbekannt'
+  indirect: '{{host}}: blockiert, nicht im Quelltext'
+  indirect_reason: 'Diese Quelle hat eine geladene Datei angefordert, zum Beispiel ein Stylesheet. Deshalb kommt sie unten nicht vor.'
+
+state:
+  blocked: 'Blockiert, nicht geladen von {{host}}'
+  missing: 'Erlaubt, aber nicht verfügbar auf {{host}}'
+  loaded: 'Geladen von {{host}}'
+  unknown: 'Externer Inhalt von {{host}}, unbekannt, ob er geladen wurde'
+
+preview:
+  label: 'Vorschau'
+  close: 'Vorschau schliessen'
+  warning: 'Dieser Inhalt wurde nicht geladen. Beim Laden erfährt {{host}}, dass du die Nachricht geöffnet hast.'
+  load: 'Bild laden'
+  dimensions: '{{width}} × {{height}} Pixel'
+  unavailable: 'Keine Vorschau: Das ist kein Bild, oder es ist nicht verfügbar.'
+  open_in_browser: 'Im Browser öffnen'

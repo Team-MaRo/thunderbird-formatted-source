@@ -1,0 +1,22 @@
+[
+  {
+    "namespace": "messageView",
+    "functions": [
+      {
+        "name": "getBlockedOrigins",
+        "type": "function",
+        "async": true,
+        "description": "Returns the origins whose content was blocked in the message displayed in a tab.",
+        "parameters": [{"name": "tabId", "type": "integer"}]
+      }
+    ],
+    "events": [
+      {
+        "name": "onClicked",
+        "type": "function",
+        "description": "Fired when the entry in the More menu of a message is clicked.",
+        "parameters": [{"name": "tabId", "type": "integer"}]
+      }
+    ]
+  }
+]

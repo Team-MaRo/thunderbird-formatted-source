@@ -1,0 +1,21 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository. What the add-on does and the commands are in [README.md](README.md).
+
+## Structure
+
+- `public/` is copied into the add-on as it is. `manifest.json` names `background.js`, which Vite builds from `src/background.ts`.
+- `public/api/` is an experiment: it runs inside the program, which loads it itself, so it stays plain JavaScript and cannot import anything. It adds the menu entry and reads the blocked hosts by the IDs of Betterbird's own elements. If the entry is missing after an update, look there first.
+- `src/source/` has no interface: `parse.ts` splits the raw message, `document.ts` puts the shown text together, `language.ts` highlights the HTML parts of it, `external.ts` finds addresses in their syntax tree.
+- `src/viewer/` is the interface. The source is one read-only CodeMirror document; React only tells it what to mark and where to scroll.
+- `src/platform/` is the only place that uses `browser.*`. `sample.ts` takes its place in `pnpm dev`, and in the tests.
+
+## Rules
+
+- Joining the `raw` of every segment must give back the message. `parse.test.ts` checks it, for broken messages too.
+- Nothing that was not loaded may be requested without a click on "Load image". Tests check it, also against a server in `test/betterbird/`.
+- Texts are in `src/locales/*.yml`. `public/_locales/` holds only what the program reads itself: name, description and the menu entry. German is in Swiss spelling (ss, not ß).
+- A function that runs in the displayed message (`readImages`) can use nothing from its module.
+- `src/types/browser.d.ts` lists the used part of the add-on interface, since the published types describe Manifest V2.
+- TypeScript 6 and 7 are both installed: `tsc` is 7, typescript-eslint needs 6.
+- The version rises only with a release, in `package.json` and `public/manifest.json`.

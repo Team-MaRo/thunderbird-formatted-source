@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Formatted Source"
+  },
+  "description": {
+    "message": "Shows the source of a message with its text parts decoded and its HTML indented."
+  },
+  "menu": {
+    "message": "View Formatted Source"
+  }
+}

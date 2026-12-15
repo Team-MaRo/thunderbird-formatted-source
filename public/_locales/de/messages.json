@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "Formatierter Quelltext"
+  },
+  "description": {
+    "message": "Zeigt den Quelltext einer Nachricht mit dekodierten Textteilen und eingerücktem HTML."
+  },
+  "menu": {
+    "message": "Formatierten Quelltext anzeigen"
+  }
+}

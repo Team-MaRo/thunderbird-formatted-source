@@ -1,0 +1,12 @@
+allowBuilds:
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+
+# tsc finds the @tsconfig/* bases of @iwf-web/tsconfig inside .pnpm, but typescript-eslint does not.
+publicHoistPattern:
+  - '@tsconfig/*'
+
+# Our own packages need no waiting period.
+minimumReleaseAgeExclude:
+  - '@iwf-web/*'
