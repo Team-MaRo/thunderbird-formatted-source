@@ -1,0 +1,19 @@
+name: Labeler
+
+# pull_request_target: a fork's pull_request token is read-only. Never check out or run the PR's code here.
+on: [pull_request_target]
+
+permissions:
+  contents: read
+  pull-requests: write # Adding Existing Labels
+  issues: write # Creating New Labels
+
+jobs:
+  label:
+    name: Label PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label PR
+        uses: actions/labeler@v7
+        with:
+          sync-labels: true

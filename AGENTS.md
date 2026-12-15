@@ -20,4 +20,10 @@ Guidance for AI coding agents working in this repository. What the add-on does a
 - A function that runs in the displayed message (`readImages`) can use nothing from its module.
 - `src/types/browser.d.ts` lists the used part of the add-on interface, since the published types describe Manifest V2.
 - TypeScript 6 and 7 are both installed: `tsc` is 7, typescript-eslint needs 6.
-- The version rises only with a release, in `package.json` and `public/manifest.json`.
+- The version rises only with a release, in `package.json` and `public/manifest.json`. release-please does that; never by hand.
+
+## Branches and releases
+
+- Work goes to `develop`, `master` gets the releases. A push to `master` opens or updates the release PR; merging it tags the version and attaches `formatted-source.xpi` (`.github/workflows/release.yml`).
+- A package whose code runs in the add-on belongs in `dependencies`, everything else in `devDependencies` (packages that only bring styles, too). Dependabot's updates of the latter merge themselves, those of the former wait for a person, since the add-on can read all mail.
+- The CI does not run `pnpm test:betterbird`. Run it before a release, also with the newest Betterbird (`BETTERBIRD`).

@@ -1,0 +1,40 @@
+name: Dependabot Auto-Merge
+
+# Only GitHub Actions and development tools. A package under `dependencies` runs inside the add-on,
+# which can read all mail, so those updates wait for a person.
+
+on:
+  pull_request:
+
+permissions:
+  pull-requests: write
+  contents: write
+
+jobs:
+  auto-merge:
+    name: Auto-Merge Dependabot PRs
+    runs-on: ubuntu-latest
+
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'Team-MaRo/thunderbird-formatted-source'
+
+    steps:
+      - name: Fetch Dependabot metadata 🔍
+        uses: dependabot/fetch-metadata@v3
+        id: metadata
+        with:
+          github-token: ${{ github.token }}
+
+      - name: Approve and enable auto-merge 🪄
+        if: >-
+          (steps.metadata.outputs.package-ecosystem == 'github_actions'
+          || steps.metadata.outputs.dependency-type == 'direct:development')
+          && (steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          || steps.metadata.outputs.update-type == 'version-update:semver-patch')
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          # A member of @Team-MaRo/CI, so that the approval counts for CODEOWNERS and the merge
+          # starts the workflows on develop.
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --merge "$PR_URL"

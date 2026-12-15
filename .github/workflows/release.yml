@@ -1,0 +1,63 @@
+name: Release
+
+# release-please collects the commits on master in a release PR, with the changelog and the version in
+# package.json and public/manifest.json. Merging that PR creates the tag and the GitHub release, and
+# the add-on is attached to it.
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Create release PR / GitHub Release
+        id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: .github/release-please-config.json
+          manifest-file: .github/release-please-manifest.json
+          # Not GITHUB_TOKEN, whose pull requests do not start the CI.
+          token: ${{ secrets.GH_PAT }}
+
+  add-on:
+    name: Attach the add-on
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      # Without a cache: nothing another run has stored ends up in the release.
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm ci
+
+      - name: Package
+        run: pnpm run package
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: gh release upload "$TAG" formatted-source.xpi

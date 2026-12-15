@@ -5,6 +5,8 @@ An add-on for [Betterbird](https://www.betterbird.eu) and [Thunderbird](https://
 [![License](https://img.shields.io/github/license/Team-MaRo/thunderbird-formatted-source)](LICENSE.txt)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa)][code-of-conduct]
 
+[![CI](https://github.com/Team-MaRo/thunderbird-formatted-source/actions/workflows/ci.yml/badge.svg)][gh-action]
+
 ## Usage
 
 Open a message and choose **More > View Formatted Source**, right below View Source, or press Ctrl+Shift+U (Cmd+Shift+U on macOS).
@@ -36,7 +38,9 @@ Click an address to see the image next to the source. Anything that was not load
 
 ## Install
 
-Build `formatted-source.xpi` (see [Development](#development)). Then, in Betterbird: Add-ons and Themes > cog wheel > Install Add-on From File.
+Download `formatted-source.xpi` from the [latest release][gh-release]. Then, in Betterbird: Add-ons and Themes > cog wheel > Install Add-on From File. It does not update itself.
+
+It is not on addons.thunderbird.net, which accepts no new add-ons that extend the program itself.
 
 ## Development
 
@@ -85,7 +89,7 @@ How the code is organised is in [AGENTS.md](AGENTS.md).
 
 Please read [CONTRIBUTING.md][contributing] for details on our code of conduct and the process for submitting pull requests.
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/).
+This project uses [Conventional Commits](https://www.conventionalcommits.org/) for automated releases and changelog generation.
 
 ## Versioning
 
@@ -117,6 +121,8 @@ This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.t
 
 The components in [`src/components/ui`](src/components/ui) are from [shadcn/ui](https://ui.shadcn.com/), under its [MIT License](src/components/ui/LICENSE.md). The packed add-on contains further libraries; `licenses.md` in it lists them with their licenses.
 
+[gh-action]: https://github.com/Team-MaRo/thunderbird-formatted-source/actions
+[gh-release]: https://github.com/Team-MaRo/thunderbird-formatted-source/releases/latest
 [gh-tags]: https://github.com/Team-MaRo/thunderbird-formatted-source/tags
 [gh-contributors]: https://github.com/Team-MaRo/thunderbird-formatted-source/contributors
 [contributing]: https://github.com/Team-MaRo/.github/blob/master/CONTRIBUTING.md

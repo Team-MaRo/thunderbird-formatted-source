@@ -1,0 +1,25 @@
+documentation:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.md'
+
+feature:
+  - head-branch: ['^feature', 'feature']
+
+release:
+  - all:
+    - base-branch: 'master'
+    - head-branch: ['^release', 'release']
+
+source:
+  - all:
+    - changed-files:
+      - any-glob-to-any-file:
+          - 'src/**/*'
+          - 'public/**/*'
+      - all-globs-to-all-files: '!src/**/*.test.{ts,tsx}'
+
+test:
+  - changed-files:
+    - any-glob-to-any-file:
+        - 'src/**/*.test.{ts,tsx}'
+        - 'test/**/*'
