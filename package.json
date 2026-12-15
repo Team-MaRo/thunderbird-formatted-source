@@ -1,7 +1,7 @@
 {
   "name": "thunderbird-formatted-source",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Thunderbird and Betterbird add-on that shows a message's source decoded, formatted and highlighted",
   "license": "MIT",
