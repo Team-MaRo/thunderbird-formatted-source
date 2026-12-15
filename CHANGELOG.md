@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Team-MaRo/thunderbird-formatted-source/compare/0.1.0...0.1.1) (2026-12-15)
+
+
+### 🐛 Bug Fixes
+
+* let installed add-ons update themselves ([b844faa](https://github.com/Team-MaRo/thunderbird-formatted-source/commit/b844faa8aab754fe1fc699d2aed49132fb343d29))
+
 ## 0.1.0 (2026-12-15)
 
 
