@@ -1,6 +1,6 @@
 # Formatted Source
 
-An add-on for [Betterbird](https://www.betterbird.eu) and [Thunderbird](https://www.thunderbird.net) (140 or newer) that shows the source of a message in a readable form. Everything stays in the order of the source - headers, boundaries, every part - but text parts are decoded (quoted-printable, base64, charset) and HTML is indented and highlighted.
+An add-on for [Betterbird](https://www.betterbird.eu) and [Thunderbird](https://www.thunderbird.net) (128 or newer) that shows the source of a message in a readable form. Everything stays in the order of the source - headers, boundaries, every part - but text parts are decoded (quoted-printable, base64, charset) and HTML is indented and highlighted.
 
 [![License](https://img.shields.io/github/license/Team-MaRo/thunderbird-formatted-source)](LICENSE.txt)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa)][code-of-conduct]
@@ -20,13 +20,13 @@ Other parts, such as images, are folded except in Raw.
 Images, backgrounds and style sheets from the internet are marked by colour, with a tooltip, and listed per host at the top:
 
 - **blocked**: the mail client did not load it
-- **blocked, not in the source**: a loaded file asked for it, such as a style sheet for its fonts
+- **blocked, not in the source**: a loaded file asked for it, such as a style sheet for its fonts (Betterbird only, since Thunderbird loads no external style sheets)
 - **loaded**, or **not available**: allowed, but missing on the server
 - **unknown**: not blocked, but no image from that host confirms that it was loaded, or the message is no longer open
 
 It updates when you allow content and come back to the tab. Links are not external content, and neither are conditional comments, which only Outlook reads.
 
-Click an address to see the image next to the source. Anything that was not loaded asks first, since loading it tells the sender's server that you opened the message. Apart from that, the add-on makes no network requests.
+Click an address to see the image next to the source. Anything that was not loaded asks first, since loading it tells the sender's server that you opened the message. Apart from that, the add-on makes no network requests, and its content security policy refuses `fetch` and similar functions.
 
 ### Permissions
 
@@ -67,7 +67,7 @@ pnpm dev
 * `pnpm lint` / `pnpm lint:fix` - ESLint
 * `pnpm typecheck` - TypeScript
 
-`test:betterbird` looks for Betterbird in `/Applications`; set `BETTERBIRD` to the executable elsewhere. It uses a profile of its own, so yours is not touched and Betterbird may keep running.
+`test:betterbird` looks for Betterbird in `/Applications`; set `BETTERBIRD` to the executable elsewhere, or to one of Thunderbird or another version. It uses a profile of its own, so yours is not touched and Betterbird may keep running.
 
 How the code is organised is in [AGENTS.md](AGENTS.md).
 
@@ -115,7 +115,7 @@ This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.t
 
 ## Acknowledgments
 
-The packed add-on contains the libraries listed under `dependencies` in [package.json](package.json), each under its own license. No code was copied into this repository.
+The components in [`src/components/ui`](src/components/ui) are from [shadcn/ui](https://ui.shadcn.com/), under its [MIT License](src/components/ui/LICENSE.md). The packed add-on contains further libraries; `licenses.md` in it lists them with their licenses.
 
 [gh-tags]: https://github.com/Team-MaRo/thunderbird-formatted-source/tags
 [gh-contributors]: https://github.com/Team-MaRo/thunderbird-formatted-source/contributors

@@ -9,7 +9,7 @@ import {join} from 'node:path';
 import process from 'node:process';
 import {setTimeout as sleep} from 'node:timers/promises';
 
-const EXECUTABLE = process.env.BETTERBIRD ?? '/Applications/Betterbird.app/Contents/MacOS/betterbird';
+export const EXECUTABLE = process.env.BETTERBIRD ?? '/Applications/Betterbird.app/Contents/MacOS/betterbird';
 const ADDON = join(import.meta.dirname, '../../formatted-source.xpi');
 const ADDON_ID = 'formatted-source@d3strukt0r';
 const PORT = 2899;
@@ -90,7 +90,7 @@ export class Betterbird {
     const child = spawn(
       EXECUTABLE,
       ['--headless', '--no-remote', '--marionette', '--remote-allow-system-access', '--profile', profile],
-      {stdio: 'ignore'},
+      {stdio: 'ignore', env: {...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1'}},
     );
     const betterbird = new Betterbird(profile, child, await connectTo(PORT));
     await betterbird.send('WebDriver:NewSession', {capabilities: {}});

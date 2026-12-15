@@ -80,7 +80,11 @@ export function externalUrls(html: string): ExternalUrl[] {
  * blocks per origin, so anything else is blocked with its origin, or loaded like an image from there.
  */
 export function loadStates(images: ImageState[], blockedOrigins: string[]): (url: string) => LoadState {
-  const byUrl = new Map<string, LoadState>(images.map(({url, state}) => [url, state]));
+  // Since version 153, a blocked image cannot be told from a missing one by itself.
+  const byUrl = new Map<string, LoadState>(images.map(({url, state}) => {
+    const isBlocked = state === 'missing' && blockedOrigins.includes(URL.parse(url)?.origin ?? '');
+    return [url, isBlocked ? 'blocked' : state];
+  }));
   const byOrigin = new Map<string | undefined, LoadState>(blockedOrigins.map((origin) => [origin, 'blocked']));
   for (const {url, state} of images) {
     const origin = URL.parse(url)?.origin;

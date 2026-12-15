@@ -35,6 +35,7 @@ describe('loadStates', () => {
     {url: 'https://a.ch/ok.png', state: 'loaded'},
     {url: 'https://a.ch/gone.png', state: 'missing'},
     {url: 'https://b.ch/x.png', state: 'blocked'},
+    {url: 'https://d.ch/x.png', state: 'missing'},
   ], ['https://b.ch', 'https://d.ch']);
 
   it.each([
@@ -42,6 +43,7 @@ describe('loadStates', () => {
     ['https://a.ch/font.css', 'loaded'],
     ['https://b.ch/font.css', 'blocked'],
     ['https://d.ch/font.css', 'blocked'],
+    ['https://d.ch/x.png', 'blocked'],
     ['https://c.ch/font.css', 'unknown'],
   ])('tells that %s is %s', (url, state) => {
     expect(stateOf(url)).toBe(state);

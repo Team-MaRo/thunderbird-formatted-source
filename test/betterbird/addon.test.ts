@@ -1,5 +1,5 @@
 import {afterAll, afterEach, beforeAll, describe, expect, it} from 'vitest';
-import {Betterbird} from './betterbird';
+import {Betterbird, EXECUTABLE} from './betterbird';
 import {message, TestServer} from './fixtures';
 
 const TITLE = 'return document.title;';
@@ -119,7 +119,19 @@ describe('the add-on', () => {
     expect(await betterbird.runInViewer('return document.querySelector("aside").textContent;')).toContain('1 × 1 pixels');
   });
 
-  it('lists a source that only a loaded style sheet asks for', async () => {
+  it('cannot send data anywhere', async () => {
+    await betterbird.select(2);
+    await betterbird.openSource();
+    allowed.requests.length = 0;
+    expect(await betterbird.runInViewer(`return window.fetch('${allowed.origin}/fetch', {mode: 'no-cors'})
+      .then(() => 'sent', () => 'refused');`)).toBe('refused');
+    expect(await betterbird.runInViewer(`return new window.WebSocket('ws://${allowed.host}/socket').readyState;`)
+      .catch(() => 'refused')).toBe('refused');
+    expect(allowed.requests).toEqual([]);
+  });
+
+  // Thunderbird loads no external style sheets.
+  it.runIf(EXECUTABLE.endsWith('betterbird'))('lists a source that only a loaded style sheet asks for', async () => {
     await betterbird.select(3);
     await betterbird.openSource();
     await expect.poll(async () => betterbird.runInViewer(SUMMARY)).toEqual([

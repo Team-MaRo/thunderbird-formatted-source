@@ -14,6 +14,7 @@ Guidance for AI coding agents working in this repository. What the add-on does a
 ## Rules
 
 - Joining the `raw` of every segment must give back the message. `parse.test.ts` checks it, for broken messages too.
+- `connect-src 'none'` in the manifest keeps a tampered package from sending mail away with `fetch`. Don't loosen it.
 - Nothing that was not loaded may be requested without a click on "Load image". Tests check it, also against a server in `test/betterbird/`.
 - Texts are in `src/locales/*.yml`. `public/_locales/` holds only what the program reads itself: name, description and the menu entry. German is in Swiss spelling (ss, not ß).
 - A function that runs in the displayed message (`readImages`) can use nothing from its module.

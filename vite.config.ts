@@ -9,8 +9,9 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   build: {
-    target: 'firefox140',
+    target: 'firefox128',
     modulePreload: false,
+    license: {fileName: 'licenses.md'},
     chunkSizeWarningLimit: 1500, // It is loaded from disk.
     rollupOptions: {
       input: ['viewer.html', 'src/background.ts'],

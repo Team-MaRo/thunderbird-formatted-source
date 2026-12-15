@@ -1,3 +1,4 @@
+/*! Includes shadcn/ui (MIT License, Copyright (c) 2023 shadcn) and tw-animate-css (MIT License, Copyright (c) 2025 Wombosvideo) */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
