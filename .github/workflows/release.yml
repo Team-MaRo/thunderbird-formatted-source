@@ -2,7 +2,8 @@ name: Release
 
 # release-please collects the commits on master in a release PR, with the changelog and the version in
 # package.json and public/manifest.json. Merging that PR creates the tag and the GitHub release, and
-# the add-on is attached to it.
+# the add-on is attached to it, with the updates.json through which installed add-ons find it
+# (update_url in public/manifest.json).
 
 on:
   push:
@@ -56,8 +57,23 @@ jobs:
       - name: Package
         run: pnpm run package
 
+      - name: Describe the update
+        env:
+          LINK: https://github.com/${{ github.repository }}/releases/download/${{ needs.release-please.outputs.tag_name }}/formatted-source.xpi
+        run: |
+          jq --arg link "$LINK" --arg hash "sha256:$(sha256sum formatted-source.xpi | cut -d ' ' -f 1)" '
+            .browser_specific_settings.gecko as {$id, $strict_min_version}
+            | {addons: {($id): {updates: [{
+                version,
+                update_link: $link,
+                update_hash: $hash,
+                applications: {gecko: {$strict_min_version}}
+              }]}}}
+          ' dist/manifest.json > updates.json
+          cat updates.json
+
       - name: Upload to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
-        run: gh release upload "$TAG" formatted-source.xpi
+        run: gh release upload "$TAG" formatted-source.xpi updates.json

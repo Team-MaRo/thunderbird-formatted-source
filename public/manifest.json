@@ -7,7 +7,8 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "formatted-source@d3strukt0r",
-      "strict_min_version": "128.0"
+      "strict_min_version": "128.0",
+      "update_url": "https://github.com/Team-MaRo/thunderbird-formatted-source/releases/latest/download/updates.json"
     }
   },
   "permissions": [

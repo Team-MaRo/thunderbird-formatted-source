@@ -28,7 +28,7 @@ Images, backgrounds and style sheets from the internet are marked by colour, wit
 
 It updates when you allow content and come back to the tab. Links are not external content, and neither are conditional comments, which only Outlook reads.
 
-Click an address to see the image next to the source. Anything that was not loaded asks first, since loading it tells the sender's server that you opened the message. Apart from that, the add-on makes no network requests, and its content security policy refuses `fetch` and similar functions.
+Click an address to see the image next to the source. Anything that was not loaded asks first, since loading it tells the sender's server that you opened the message. Apart from that, the add-on makes no network requests, and its content security policy refuses `fetch` and similar functions. Betterbird itself asks GitHub about once a day whether there is a new version.
 
 ### Permissions
 
@@ -38,7 +38,7 @@ Click an address to see the image next to the source. Anything that was not load
 
 ## Install
 
-Download `formatted-source.xpi` from the [latest release][gh-release]. Then, in Betterbird: Add-ons and Themes > cog wheel > Install Add-on From File. It does not update itself.
+Download `formatted-source.xpi` from the [latest release][gh-release]. Then, in Betterbird: Add-ons and Themes > cog wheel > Install Add-on From File. From 0.1.1 on it updates itself; an older version has to be replaced by hand once.
 
 It is not on addons.thunderbird.net, which accepts no new add-ons that extend the program itself.
 
