@@ -71,7 +71,7 @@ pnpm dev
 * `pnpm lint` / `pnpm lint:fix` - ESLint
 * `pnpm typecheck` - TypeScript
 
-`test:betterbird` looks for Betterbird in `/Applications`; set `BETTERBIRD` to the executable elsewhere, or to one of Thunderbird or another version. It uses a profile of its own, so yours is not touched and Betterbird may keep running.
+`test:betterbird` looks for Betterbird in `/Applications`; set `BETTERBIRD` to the executable elsewhere, or to one of Thunderbird or another version. It uses a profile of its own, so yours is not touched and Betterbird may keep running. GitHub runs the same tests on Linux.
 
 How the code is organised is in [AGENTS.md](AGENTS.md).
 

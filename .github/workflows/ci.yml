@@ -4,6 +4,10 @@ on:
   push:
     branches: [master, develop]
   pull_request:
+  # A new Betterbird can break the add-on without a change here.
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,6 +15,7 @@ permissions:
 jobs:
   checks:
     name: Lint, typecheck, test, package
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -57,3 +62,59 @@ jobs:
         with:
           name: formatted-source
           path: formatted-source.xpi
+
+  betterbird:
+    name: Test in Betterbird (${{ matrix.version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [release, previous] # The two main versions Betterbird offers.
+    env:
+      DOWNLOADS: https://www.betterbird.eu/downloads
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm ci
+
+      - name: Find the current Betterbird
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          # The download link redirects to the file of the current version.
+          url="$(curl -fsS -o /dev/null -w '%{redirect_url}' "$DOWNLOADS/get.php?os=linux&lang=en-US&version=$VERSION")"
+          file="${url##*/}"
+          [[ "$file" =~ ^betterbird-([0-9]+)\.[0-9a-z.-]+\.en-US\.linux-x86_64\.tar\.xz$ ]] || { echo "::error::No version in '$url'"; exit 1; }
+          { echo "URL=$url"; echo "FILE=$file"; echo "CHECKSUMS=$DOWNLOADS/sha256-${BASH_REMATCH[1]}.txt"; } >> "$GITHUB_ENV"
+
+      - name: Cache Betterbird
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.FILE }}
+          key: ${{ env.FILE }}
+
+      - name: Download Betterbird
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: curl -fsS --retry 3 -O "$URL"
+
+      - name: Verify and unpack Betterbird
+        run: |
+          curl -fsS --retry 3 "$CHECKSUMS" | tr -d '\r' | grep -F "*$FILE" | sha256sum --check --strict
+          tar -xf "$FILE" -C "$RUNNER_TEMP"
+
+      - name: Test
+        env:
+          BETTERBIRD: ${{ runner.temp }}/betterbird/betterbird
+        run: pnpm run test:betterbird
