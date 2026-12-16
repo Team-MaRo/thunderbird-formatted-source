@@ -37,7 +37,7 @@ jobs:
       # A failed check does not keep the others from running.
       - name: Audit (lockfile vulnerabilities)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm audit --audit-level=moderate
+        run: pnpm audit
 
       - name: Lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
