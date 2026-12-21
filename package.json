@@ -29,13 +29,13 @@
     "@lezer/highlight": "^1.2.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "i18next": "^27.2.12",
+    "i18next": "^27.2.15",
     "js-beautify": "^2.0.3",
-    "lucide-react": "^1.91.0",
-    "radix-ui": "^1.8.4",
+    "lucide-react": "^1.94.0",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.3"
+    "react-i18next": "^18.0.4"
   },
   "devDependencies": {
     "@iwf-web/eslint-coding-standard": "^1.1.2",
