@@ -1,3 +1,4 @@
+import process from 'node:process';
 import {afterAll, afterEach, beforeAll, describe, expect, it} from 'vitest';
 import {Betterbird, EXECUTABLE} from './betterbird';
 import {message, TestServer} from './fixtures';
@@ -28,11 +29,11 @@ describe('the add-on', () => {
     await betterbird.allow(allowed.origin);
   });
 
-  afterEach(async () => betterbird.closeTabs());
+  afterEach(async () => betterbird?.closeTabs());
 
   afterAll(async () => {
-    await betterbird.stop();
-    [allowed, blocked, fonts].forEach((server) => server.stop());
+    await betterbird?.stop();
+    [allowed, blocked, fonts].forEach((server) => server?.stop());
   });
 
   it('adds its entry below View Source', async () => {
@@ -141,11 +142,12 @@ describe('the add-on', () => {
     expect(fonts.requests).toEqual([]);
   });
 
-  it('opens a message with 590,000 characters within a second', async () => {
+  // About half a second on a fast machine; GitHub's are slower.
+  it('opens a message with 590,000 characters without a noticeable wait', async () => {
     await betterbird.select(4);
     const start = performance.now();
     await betterbird.openSource();
     const duration = performance.now() - start;
-    expect(duration).toBeLessThan(1000);
+    expect(duration).toBeLessThan(process.env.CI === undefined ? 1000 : 3000);
   });
 });

@@ -70,14 +70,9 @@ export class Betterbird {
   private lastId = 0;
   private readonly waiting = new Map<number, {resolve: (value: unknown) => void; reject: (error: Error) => void}>();
 
-  private constructor(
-    private readonly profile: string,
-    private readonly process: ChildProcess,
-    private readonly socket: Socket,
-  ) {
-    socket.setEncoding('latin1');
-    socket.on('data', (data: Buffer | string) => this.receive(data.toString()));
-  }
+  private socket?: Socket;
+
+  private constructor(private readonly profile: string, private readonly process: ChildProcess) {}
 
   static async start(messages: string[], preferences: Record<string, unknown> = {}): Promise<Betterbird> {
     const profile = mkdtempSync(join(tmpdir(), 'formatted-source-'));
@@ -90,21 +85,15 @@ export class Betterbird {
     const child = spawn(
       EXECUTABLE,
       ['--headless', '--no-remote', '--marionette', '--remote-allow-system-access', '--profile', profile],
-      {stdio: 'ignore', env: {...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1'}},
+      {stdio: ['ignore', 'ignore', 'pipe'], env: {...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1'}},
     );
-    const betterbird = new Betterbird(profile, child, await connectTo(PORT));
-    await betterbird.send('WebDriver:NewSession', {capabilities: {}});
-    await betterbird.send('Marionette:SetContext', {value: 'chrome'});
-    await betterbird.send('WebDriver:SetTimeouts', {script: 30_000});
-    await betterbird.send('Addon:Install', {path: ADDON, temporary: false});
-    await betterbird.run(`
-      const {MailServices} = ChromeUtils.importESModule('resource:///modules/MailServices.sys.mjs');
-      const pane = await until(() => tabmail.currentAbout3Pane);
-      await until(() => pane.displayFolder && pane.threadTree);
-      const folder = MailServices.accounts.localFoldersServer.rootFolder.getChildNamed('Test');
-      pane.displayFolder(folder.URI);
-      await until(() => pane.gDBView?.rowCount === ${messages.length});
-    `);
+    const betterbird = new Betterbird(profile, child);
+    try {
+      await betterbird.prepare(messages.length);
+    } catch (error) {
+      await betterbird.stop();
+      throw error;
+    }
     return betterbird;
   }
 
@@ -210,10 +199,28 @@ export class Betterbird {
   }
 
   async stop(): Promise<void> {
-    this.socket.destroy();
+    this.socket?.destroy();
     this.process.kill('SIGKILL');
     await sleep(500);
     rmSync(this.profile, {recursive: true, force: true, maxRetries: 5});
+  }
+
+  private async prepare(messageCount: number): Promise<void> {
+    this.socket = await connectTo(PORT, this.process);
+    this.socket.setEncoding('latin1');
+    this.socket.on('data', (data: Buffer | string) => this.receive(data.toString()));
+    await this.send('WebDriver:NewSession', {capabilities: {}});
+    await this.send('Marionette:SetContext', {value: 'chrome'});
+    await this.send('WebDriver:SetTimeouts', {script: 30_000});
+    await this.send('Addon:Install', {path: ADDON, temporary: false});
+    await this.run(`
+      const {MailServices} = ChromeUtils.importESModule('resource:///modules/MailServices.sys.mjs');
+      const pane = await until(() => tabmail.currentAbout3Pane);
+      await until(() => pane.displayFolder && pane.threadTree);
+      const folder = MailServices.accounts.localFoldersServer.rootFolder.getChildNamed('Test');
+      pane.displayFolder(folder.URI);
+      await until(() => pane.gDBView?.rowCount === ${messageCount});
+    `);
   }
 
   private async send(name: string, parameters: object): Promise<unknown> {
@@ -222,7 +229,7 @@ export class Betterbird {
       `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
     const {promise, resolve, reject} = Promise.withResolvers<unknown>();
     this.waiting.set(id, {resolve, reject});
-    this.socket.write(`${message.length}:${message}`);
+    this.socket?.write(`${message.length}:${message}`);
     return promise;
   }
 
@@ -253,8 +260,12 @@ export class Betterbird {
   }
 }
 
-async function connectTo(port: number): Promise<Socket> {
-  for (let attempt = 0; attempt < 100; attempt++) {
+async function connectTo(port: number, child: ChildProcess): Promise<Socket> {
+  let output = '';
+  child.stderr?.on('data', (data: Buffer) => output += data.toString());
+  child.once('error', (error) => output += error.message);
+
+  for (let attempt = 0; attempt < 200 && child.exitCode === null && child.pid !== undefined; attempt++) {
     const socket = connect(port, '127.0.0.1');
     const connected = await new Promise<boolean>((resolve) => {
       socket.once('connect', () => resolve(true));
@@ -265,5 +276,5 @@ async function connectTo(port: number): Promise<Socket> {
     }
     await sleep(250);
   }
-  throw new Error(`Betterbird did not start: ${EXECUTABLE}`);
+  throw new Error(`Betterbird did not start: ${EXECUTABLE}\n${output}`);
 }
