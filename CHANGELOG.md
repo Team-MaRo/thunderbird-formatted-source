@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Team-MaRo/thunderbird-formatted-source/compare/0.1.1...0.1.2) (2026-12-21)
+
+
+### 🧹 Chores
+
+* release 0.1.2 ([bdbec7b](https://github.com/Team-MaRo/thunderbird-formatted-source/commit/bdbec7b16329929c6f7593be50daa0e0b511850c))
+
 ## [0.1.1](https://github.com/Team-MaRo/thunderbird-formatted-source/compare/0.1.0...0.1.1) (2026-12-15)
 
 
