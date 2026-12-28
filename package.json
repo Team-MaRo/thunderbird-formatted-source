@@ -24,18 +24,18 @@
     "@codemirror/language": "^6.13.1",
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.3",
+    "@codemirror/view": "^6.44.5",
     "@lezer/common": "^1.5.7",
     "@lezer/highlight": "^1.2.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "i18next": "^27.2.16",
+    "i18next": "^27.2.17",
     "js-beautify": "^2.0.3",
-    "lucide-react": "^1.94.0",
-    "radix-ui": "^1.9.1",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.4"
+    "react-i18next": "^18.0.5"
   },
   "devDependencies": {
     "@iwf-web/eslint-coding-standard": "^1.1.2",
